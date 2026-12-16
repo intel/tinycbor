@@ -603,6 +603,7 @@ void tst_Encoder::tooBigMaps()
 void tst_Encoder::illegalSimpleType_data()
 {
     QTest::addColumn<int>("type");
+    QTest::newRow("24") << 24;
     QTest::newRow("half-float") << 25;
     QTest::newRow("float") << 26;
     QTest::newRow("double") << 27;
