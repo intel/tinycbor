@@ -389,7 +389,7 @@ CborError cbor_encode_simple_value(CborEncoder *encoder, uint8_t value)
 {
 #ifndef CBOR_ENCODER_NO_CHECK_USER
     /* check if this is a valid simple type */
-    if (value >= HalfPrecisionFloat && value <= Break)
+    if (value >= SimpleTypeInNextByte && value <= Break)
         return CborErrorIllegalSimpleType;
 #endif
     return encode_number(encoder, value, SimpleTypesType << MajorTypeShift);
