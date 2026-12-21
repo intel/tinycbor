@@ -197,6 +197,9 @@ void addFixedData()
     QTest::newRow("0.f16") << raw("\xf9\0\0") << "0.f16";
     QTest::newRow("0.f") << raw("\xfa\0\0\0\0") << "0.f";
     QTest::newRow("0.")  << raw("\xfb\0\0\0\0\0\0\0\0") << "0.";
+    QTest::newRow("-0.f16") << raw("\xf9\x80\0") << "-0.f16";
+    QTest::newRow("-0.f") << raw("\xfa\x80\0\0\0") << "-0.f";
+    QTest::newRow("-0.")  << raw("\xfb\x80\0\0\0\0\0\0\0") << "-0.";
     QTest::newRow("-1.f16") << raw("\xf9\xbc\x00") << "-1.f16";
     QTest::newRow("-1.f") << raw("\xfa\xbf\x80\0\0") << "-1.f";
     QTest::newRow("-1.") << raw("\xfb\xbf\xf0\0\0\0\0\0\0") << "-1.";
