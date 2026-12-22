@@ -528,7 +528,7 @@ static CborError value_to_pretty(CborStreamFunction stream, void *out, CborValue
         if (convertToUint64(val, &ival)) {
             /* this double value fits in a 64-bit integer, so show it as such
              * (followed by a floating point suffix, to disambiguate) */
-            err = stream(out, "%s%" PRIu64 ".%s", val < 0 ? "-" : "", ival, suffix);
+            err = stream(out, "%s%" PRIu64 ".%s", signbit(val) ? "-" : "", ival, suffix);
         } else {
             /* this number is definitely not a 64-bit integer */
             err = stream(out, "%." DBL_DECIMAL_DIG_STR "g%s", val, suffix);

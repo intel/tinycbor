@@ -741,7 +741,7 @@ static CborError value_to_json(FILE *out, CborValue *it, int flags, CborType typ
             double aval = fabs(val);
             if (aval < limit && (double)(ival = (uint64_t)aval) == aval) {
                 /* print as integer so we get the full precision */
-                r = fprintf(out, "%s%" PRIu64, val < 0 ? "-" : "", ival);
+                r = fprintf(out, "%s%" PRIu64, signbit(val) ? "-" : "", ival);
                 status->flags |= TypeWasNotNative;   /* mark this integer number as a double */
             } else {
                 /* this number is definitely not a 64-bit integer */

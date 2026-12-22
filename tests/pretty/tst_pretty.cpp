@@ -144,6 +144,9 @@ void tst_Pretty::validInput_data()
     QTest::newRow("0.f16") << raw("\xf9\0\0") << int(FlagsAll) << "0.f16";
     QTest::newRow("0.f") << raw("\xfa\0\0\0\0") << int(FlagsAll) << "0.f";
     QTest::newRow("0.") << raw("\xfb\0\0\0\0\0\0\0\0") << int(FlagsAll) << "0.";
+    QTest::newRow("-0.f16") << raw("\xf9\x80\0") << int(FlagsAll) << "-0.f16";
+    QTest::newRow("-0.f") << raw("\xfa\x80\0\0\0") << int(FlagsAll) << "-0.f";
+    QTest::newRow("-0.") << raw("\xfb\x80\0\0\0\0\0\0\0") << int(FlagsAll) << "-0.";
     QTest::newRow("-1.f16") << raw("\xf9\xbc\x00") << int(FlagsAll) << "-1.f16";
     QTest::newRow("nan") << raw("\xfb\x7f\xf8\0\0\0\0\0\0") << int(FlagsAll) << "nan";
     QTest::newRow("+inf") << raw("\xfb\x7f\xf0\0\0\0\0\0\0") << int(FlagsAll) << "inf";
