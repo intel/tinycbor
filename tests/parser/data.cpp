@@ -433,6 +433,12 @@ void addValidationData(size_t minInvalid = ~size_t(0))
     QTest::newRow("illegal-number-in-tag-3") << raw("\x81\xde") << 0 << CborErrorIllegalNumber;
     QTest::newRow("illegal-number-in-tag-4") << raw("\x81\xdf") << 0 << CborErrorIllegalNumber;
 
+    // top-level tags: the tagged item must be checked too
+    QTest::newRow("tag-bytearray-too-short") << raw("\xc0\x41") << 0 << CborErrorUnexpectedEOF;
+    QTest::newRow("tag-tag-bytearray-too-short") << raw("\xc1\xc0\x41") << 0 << CborErrorUnexpectedEOF;
+    QTest::newRow("tag-array-too-short") << raw("\xc2\x82\0") << 0 << CborErrorUnexpectedEOF;
+    QTest::newRow("tag-array-unexpected-break") << raw("\xc2\x81\xff") << 0 << CborErrorUnexpectedBreak;
+
     QTest::newRow("unsigned-too-short-1-0") << raw("\x81\x18") << 0 << CborErrorUnexpectedEOF;   // requires 1 byte, 0 given
     QTest::newRow("unsigned-too-short-2-0") << raw("\x81\x19") << 0 << CborErrorUnexpectedEOF;   // requires 2 bytes, 0 given
     QTest::newRow("unsigned-too-short-2-1") << raw("\x81\x19\x01") << 0 << CborErrorUnexpectedEOF; // etc
