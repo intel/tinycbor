@@ -433,6 +433,11 @@ CborError cbor_value_reparse(CborValue *it)
 CborError cbor_value_validate_basic(const CborValue *it)
 {
     CborValue value = *it;
+
+    /* advancing from a tag stops at the tagged item, so check that item too */
+    CborError err = cbor_value_skip_tag(&value);
+    if (err)
+        return err;
     return cbor_value_advance(&value);
 }
 
